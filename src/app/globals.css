@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Fallback values; the root layout re-emits these from src/config/theme.ts. */
+:root {
+  --crimson: #a8123e;
+  --crimson-deep: #7e0c2d;
+  --maroon: #3b0d0f;
+  --maroon-ink: #1f0607;
+  --mustard: #f4b41a;
+  --mustard-deep: #d99a08;
+  --tan: #e9d2b0;
+  --tan-deep: #d7b98c;
+  --paper: #f5f5f4;
+  --ink: #14100f;
+  --success: #2f8f4e;
+  --ember: #ff7a1a;
+
+  --nav-h: 72px;
+  --ticker-h: 40px;
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-crimson: var(--crimson);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-maroon: var(--maroon);
+  --color-maroon-ink: var(--maroon-ink);
+  --color-mustard: var(--mustard);
+  --color-mustard-deep: var(--mustard-deep);
+  --color-tan: var(--tan);
+  --color-tan-deep: var(--tan-deep);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-success: var(--success);
+  --color-ember: var(--ember);
+
+  --font-display: var(--font-anton), "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
+
+  --radius-card: 24px;
+  --shadow-soft: 0 10px 30px -12px rgb(20 16 15 / 0.25);
+  --shadow-lift: 0 18px 36px -14px rgb(20 16 15 / 0.45);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 3px solid var(--mustard);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--mustard);
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Heavy condensed all-caps display type */
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.88;
+    letter-spacing: 0.005em;
+    font-weight: 400;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-outline-tan {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1.5px var(--tan-deep);
+  }
+
+  /* Horizontal marquee: track holds two identical halves, translates -50% */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  .marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+  }
+  .marquee:hover .marquee-track[data-pause-on-hover="true"] {
+    animation-play-state: paused;
+  }
+
+  /* Concentric "plate" rings for the tan hero circle */
+  .plate-rings {
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        transparent 0 38px,
+        rgb(59 13 15 / 0.06) 38px 39px
+      ),
+      radial-gradient(circle at 35% 30%, #f3e1c5 0%, var(--tan) 45%, var(--tan-deep) 100%);
+  }
+}
+
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 1; }
+  25% { transform: scaleY(1.06) skewX(-2deg); opacity: 0.92; }
+  50% { transform: scaleY(0.96) skewX(1.5deg); opacity: 1; }
+  75% { transform: scaleY(1.04) skewX(-1deg); opacity: 0.95; }
+}
+.animate-flicker {
+  transform-origin: 50% 100%;
+  animation: flicker 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track { animation: none !important; }
+  .marquee { overflow-x: auto; mask-image: none; }
+  .marquee-track > [aria-hidden="true"] { display: none; }
+}
+
+/* Returning visitors (same session) never see the splash, even before hydration */
+html[data-splash="seen"] [data-splash-screen] {
+  display: none !important;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.animate-bob {
+  animation: bob 4.5s ease-in-out infinite;
+}
+
+@keyframes drop-in {
+  0% { transform: translateY(-40px) scale(1.15); opacity: 0; }
+  60% { transform: translateY(4px) scale(0.98); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+/* Hide scrollbars on horizontal carousels while keeping them scrollable */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Paper texture for the menu book */
+.paper-texture {
+  background-color: #fbf6ec;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(255 255 255 / 0.7), transparent 40%),
+    radial-gradient(circle at 80% 90%, rgb(215 185 140 / 0.25), transparent 50%),
+    repeating-linear-gradient(0deg, rgb(120 90 50 / 0.025) 0 1px, transparent 1px 3px);
+}
