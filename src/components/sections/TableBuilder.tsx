@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { clsx } from "clsx";
-import type { Category, Drink, MenuItem } from "@/data/types";
+import type { Category, DishArtSpec, Drink, MenuItem } from "@/data/types";
 import { useCart, type CartLine } from "@/lib/cart";
 import { formatINR } from "@/lib/money";
 import { artFor } from "@/data/lookup";
+import { photo } from "@/data/photos";
 import { DishArt } from "@/components/art/DishArt";
 import { QtyControl } from "@/components/cart/QtyControl";
 import { CartSummary } from "@/components/cart/CartSummary";
@@ -37,11 +38,17 @@ const DESSERT_ADDONS = ["coconut-pudding", "sesame-balls", "mango-pancakes"];
 
 /* ---------- the round table seen from above ---------- */
 
-function PlateOnTable({ line }: { line: CartLine }) {
+/** dish photo for a cart line: live menu data first, then bundled files (drinks use a top-down shot) */
+type PhotoLookup = (line: CartLine) => string | null;
+const FALLBACK_PLATE: DishArtSpec = { bowl: "white", base: "#E9D2B0", base2: "#B89A6A", piece: "slice", pieceColor: "#F4E6D0", pieceColor2: "#C9A27A", count: 5 };
+
+function PlateOnTable({ line, src }: { line: CartLine; src: string | null }) {
   const art = artFor(line.kind, line.id);
   return (
     <div className="relative h-full w-full">
-      {art.dish ? (
+      {src ? (
+        <DishArt spec={art.dish ?? FALLBACK_PLATE} src={src} sizes="(min-width: 1024px) 130px, 24vw" className="h-full w-full drop-shadow-[0_10px_12px_rgba(60,30,10,0.45)]" />
+      ) : art.dish ? (
         <DishArt spec={art.dish} seed={line.id} className="h-full w-full drop-shadow-[0_10px_12px_rgba(60,30,10,0.45)]" />
       ) : (
         <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-[0_10px_12px_rgba(60,30,10,0.45)]" aria-hidden>
@@ -58,7 +65,7 @@ function PlateOnTable({ line }: { line: CartLine }) {
   );
 }
 
-function TableTop({ lines }: { lines: CartLine[] }) {
+function TableTop({ lines, photoFor }: { lines: CartLine[]; photoFor: PhotoLookup }) {
   const shown = lines.slice(0, 8);
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[min(560px,58svh)] lg:max-w-[min(520px,42svh)]" aria-hidden>
@@ -92,7 +99,7 @@ function TableTop({ lines }: { lines: CartLine[] }) {
               exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.25 } }}
               transition={{ type: "spring", stiffness: 380, damping: 14, mass: 0.9 }}
             >
-              <PlateOnTable line={line} />
+              <PlateOnTable line={line} src={photoFor(line)} />
             </motion.div>
           );
         })}
@@ -125,6 +132,15 @@ export function TableBuilder({ categories, items, drinks }: { categories: Catego
   const filterLabel =
     filter === "drinks" ? "Drinks" : (categories.find((c) => c.id === filter)?.name ?? "");
 
+  const photoFor = useCallback<PhotoLookup>(
+    (line) =>
+      line.kind === "dish"
+        ? (items.find((m) => m.id === line.id)?.imageUrl ?? null)
+        : line.kind === "drink"
+          ? photo("drinks", `${line.id}-top`)
+          : photo("boxes", `${line.id}-top`),
+    [items],
+  );
   const desserts = DESSERT_ADDONS.map((id) => items.find((m) => m.id === id)).filter(Boolean) as MenuItem[];
 
   return (
@@ -132,7 +148,7 @@ export function TableBuilder({ categories, items, drinks }: { categories: Catego
       <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:px-12">
         {/* left: table + summary (sticky on desktop) */}
         <div className="lg:sticky lg:top-[calc(var(--nav-h)+16px)] lg:self-start">
-          <TableTop lines={lines} />
+          <TableTop lines={lines} photoFor={photoFor} />
           <div className="mt-5 hidden rounded-[var(--radius-card)] bg-paper p-5 shadow-soft lg:block">
             <div className="mb-1 flex items-baseline justify-between">
               <h3 className="display text-3xl text-crimson">Your table</h3>
@@ -213,7 +229,7 @@ export function TableBuilder({ categories, items, drinks }: { categories: Catego
                         )}
                       >
                         {art ? (
-                          <DishArt spec={art} seed={`crave-${c.id}`} className="h-[92%] w-[92%]" />
+                          <DishArt spec={art} seed={`crave-${c.id}`} src={c.artId ? items.find((m) => m.id === c.artId)?.imageUrl : null} sizes="80px" className="h-[92%] w-[92%]" />
                         ) : (
                           <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden>
                             <path d="M10 8h20c-1 10-5 14-10 14S11 18 10 8z" fill="#F4B41A" />
@@ -238,7 +254,7 @@ export function TableBuilder({ categories, items, drinks }: { categories: Catego
             <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1 2xl:grid-cols-3">
               {desserts.map((d) => (
                 <li key={d.id} className="flex items-center gap-3 rounded-2xl bg-paper/[0.06] p-2.5 pr-3">
-                  <DishArt spec={d.art} seed={`addon-${d.id}`} className="h-12 w-12 shrink-0" />
+                  <DishArt spec={d.art} seed={`addon-${d.id}`} src={d.imageUrl} sizes="48px" className="h-12 w-12 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{d.name}</p>
                     <p className="text-xs text-paper/60 tabular-nums">{formatINR(d.pricePaise)}</p>

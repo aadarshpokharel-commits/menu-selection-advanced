@@ -146,7 +146,7 @@ export function Hero({ dishes }: { dishes: MenuItem[] }) {
               exit="exit"
               transition={{ duration: 0.9, ease }}
             >
-              <DishArt spec={dish.art} seed={dish.id} className="h-full w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]" />
+              <DishArt spec={dish.art} seed={dish.id} src={dish.imageUrl} priority sizes="(min-width: 1024px) 42vw, 85vw" className="h-full w-full drop-shadow-[0_30px_40px_rgba(0,0,0,0.45)]" />
             </motion.div>
           </AnimatePresence>
 

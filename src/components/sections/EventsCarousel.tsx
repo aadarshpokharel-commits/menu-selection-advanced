@@ -9,7 +9,7 @@ function EventCard({ e, hidden }: { e: BarEvent; hidden?: boolean }) {
     <li className="w-[78vw] max-w-[320px] shrink-0 px-2.5 sm:w-[320px]" aria-hidden={hidden || undefined}>
       <article className="flex h-full flex-col overflow-hidden rounded-[24px] bg-paper text-ink shadow-lift">
         <div className="relative h-48">
-          <PhotoArt spec={e.art} seed={`${e.id}${hidden ? "-b" : ""}`} className="absolute inset-0" />
+          <PhotoArt spec={e.art} seed={`${e.id}${hidden ? "-b" : ""}`} src={e.imageUrl} sizes="(min-width: 1024px) 25vw, 75vw" className="absolute inset-0" />
           <span className="absolute top-4 left-4 rounded-full bg-mustard px-3 py-1 text-xs font-bold tracking-wider text-ink uppercase">{WEEKDAYS[e.weekday]}</span>
         </div>
         <div className="flex flex-1 flex-col p-5">

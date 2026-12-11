@@ -17,7 +17,7 @@ function PartyCard({ box }: { box: PartyBox }) {
   const qty = qtyOf("box", box.id);
   return (
     <li className="flex w-[78vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-card)] bg-paper shadow-soft sm:w-auto sm:max-w-none">
-      <PhotoArt spec={box.art} seed={box.id} className="aspect-[4/3]" label={`${box.name} illustration`} />
+      <PhotoArt spec={box.art} seed={box.id} src={box.imageUrl} className="aspect-[4/3]" label={`${box.name} illustration`} />
       <div className="flex flex-1 flex-col p-5">
         <p className="eyebrow text-crimson">Serves {box.serves}</p>
         <h3 className="display mt-1 text-3xl">{box.name}</h3>
@@ -70,7 +70,7 @@ export function DiningGallery({ items, boxes }: { items: GalleryItem[]; boxes: P
                   aria-expanded={open}
                   aria-label={`${item.title}: ${item.caption}`}
                 >
-                  <PhotoArt spec={item.art} seed={item.id} className="absolute inset-0" />
+                  <PhotoArt spec={item.art} seed={item.id} src={item.imageUrl} sizes="(min-width: 1024px) 40vw, 90vw" className="absolute inset-0" />
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent" />
                   <span
                     aria-hidden
@@ -121,7 +121,7 @@ export function DiningGallery({ items, boxes }: { items: GalleryItem[]; boxes: P
           <ul className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2">
             {mobileItems.map((item, i) => (
               <li key={item.id} className={clsx("relative h-[58svh] max-h-[460px] w-[72vw] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-[22px]", i % 2 ? "rotate-1" : "-rotate-1")}>
-                <PhotoArt spec={item.art} seed={`m-${item.id}`} className="absolute inset-0" />
+                <PhotoArt spec={item.art} seed={`m-${item.id}`} src={item.imageUrl} sizes="85vw" className="absolute inset-0" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
                 <div className="absolute inset-x-5 bottom-5 text-paper">
                   <p className="eyebrow text-mustard">{item.group}</p>

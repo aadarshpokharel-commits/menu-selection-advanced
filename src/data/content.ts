@@ -1,7 +1,8 @@
 import type { BarEvent, Drink, GalleryItem, PartyBox, SpecialPromo } from "./types";
+import { photo, withPhotos } from "./photos";
 
 /* ---------------- Drinks ---------------- */
-export const drinks: Drink[] = [
+export const drinks: Drink[] = withPhotos("drinks", [
   {
     id: "jasmine-negroni",
     number: "01",
@@ -110,20 +111,21 @@ export const drinks: Drink[] = [
     sortOrder: 9,
     art: { motif: "highball", tone: ["#1F2A14", "#5E8A2A"], accent: "#D8F0A0" },
   },
-];
+]);
 
 export const cocktails = () => drinks.filter((d) => d.kind === "cocktail").sort((a, b) => a.sortOrder - b.sortOrder);
 
 export const cocktailNights = ["Lychee Spritz", "Champagne Nights", "Sunset Sessions", "Neon Fridays", "Tea & Tonic", "Wok & Roll"];
 
 /* ---------------- Party boxes ---------------- */
-export const partyBoxes: PartyBox[] = [
+export const partyBoxes: PartyBox[] = withPhotos("boxes", [
   {
     id: "dim-sum-party-box",
     name: "Dim Sum Party Box",
     serves: 4,
     description: "24 pieces across siu mai, har gow, potstickers and bao",
     pricePaise: 245000,
+    imageUrl: null,
     art: {
       motif: "steamer",
       tone: ["#3B0D0F", "#8A3A1E"],
@@ -136,6 +138,7 @@ export const partyBoxes: PartyBox[] = [
     serves: 2,
     description: "Kung pao prawns, black pepper chicken, garlic broccoli, fried rice",
     pricePaise: 165000,
+    imageUrl: null,
     art: { motif: "flames", tone: ["#1F0607", "#7A1E10"], accent: "#FF7A1A" },
   },
   {
@@ -144,12 +147,13 @@ export const partyBoxes: PartyBox[] = [
     serves: 6,
     description: "Half duck, crispy pork belly, char siu, pancakes and sauces",
     pricePaise: 395000,
+    imageUrl: null,
     art: { motif: "duck", tone: ["#2B0A0B", "#9A3A16"], accent: "#D9822B" },
   },
-];
+]);
 
 /* ---------------- Gallery ---------------- */
-export const gallery: GalleryItem[] = [
+export const gallery: GalleryItem[] = withPhotos("gallery", [
   { id: "g1", title: "Wok hei", caption: "Flames up to the hood, rice in the air.", group: "Food & Drinks", imageUrl: null, art: { motif: "flames", tone: ["#1F0607", "#7A1E10"], accent: "#FF7A1A" } },
   { id: "g2", title: "Morning folds", caption: "Every dumpling pleated by hand before noon.", group: "Food & Drinks", imageUrl: null, art: { motif: "steamer", tone: ["#3B0D0F", "#8A4A2A"], accent: "#E9D2B0" } },
   { id: "g3", title: "Jasmine Negroni", caption: "Our first cocktail, still our favourite.", group: "Food & Drinks", imageUrl: null, art: { motif: "rocks", tone: ["#3B0D0F", "#A8123E"], accent: "#D8352A" } },
@@ -158,17 +162,17 @@ export const gallery: GalleryItem[] = [
   { id: "g6", title: "Noodle pull", caption: "Stretched, slapped, and into the wok.", group: "Food & Drinks", imageUrl: null, art: { motif: "noodles", tone: ["#2A0E0A", "#8A3A16"], accent: "#F4B41A" } },
   { id: "g7", title: "Tea pairings", caption: "Oolong with roast, jasmine with dim sum.", group: "Tea Pairings", imageUrl: null, art: { motif: "teapot", tone: ["#24301F", "#6E7A3A"], accent: "#E9D2B0" } },
   { id: "g8", title: "The bar at night", caption: "Low light, loud wok, cold glasses.", group: "Celebrations", imageUrl: null, art: { motif: "bar", tone: ["#1F0607", "#5A0E2A"], accent: "#F4B41A" } },
-];
+]);
 
 /* ---------------- Events (weekday: 0 Sun … 6 Sat) ---------------- */
-export const barEvents: BarEvent[] = [
+export const barEvents: BarEvent[] = withPhotos("events", [
   { id: "e1", title: "After Work", weekday: 2, time: "17:30 – 20:00", blurb: "Half-price dim sum baskets with any cocktail.", cta: "Book", imageUrl: null, isActive: true, art: { motif: "rocks", tone: ["#1F0607", "#6B3A12"], accent: "#C8781E" } },
   { id: "e2", title: "Duck Night", weekday: 3, time: "19:00 onwards", blurb: "Whole roast duck carved tableside, pancakes and plum.", cta: "Book", imageUrl: null, isActive: true, art: { motif: "duck", tone: ["#2B0A0B", "#9A3A16"], accent: "#D9822B" } },
   { id: "e3", title: "Chef's Choice", weekday: 4, time: "19:30 – 22:30", blurb: "Seven courses, no menu, trust the wok.", cta: "Book", imageUrl: null, isActive: true, art: { motif: "flames", tone: ["#1F0607", "#7A1E10"], accent: "#FF7A1A" } },
   { id: "e4", title: "Sunset Sessions", weekday: 5, time: "17:00 – 20:00", blurb: "DJ on the deck, Yuzu Sunsets by the jug.", cta: "RSVP", imageUrl: null, isActive: true, art: { motif: "sun", tone: ["#3B0D0F", "#E0702A"], accent: "#F4B41A" } },
   { id: "e5", title: "Book the Bar", weekday: 6, time: "Private hire", blurb: "Take over the bar for up to 40 guests.", cta: "Book", imageUrl: null, isActive: true, art: { motif: "bar", tone: ["#1F0607", "#5A0E2A"], accent: "#F4B41A" } },
   { id: "e6", title: "Slow Sundays", weekday: 0, time: "12:00 – 16:00", blurb: "Long brunch, tea pairings, nowhere to be.", cta: "RSVP", imageUrl: null, isActive: true, art: { motif: "teapot", tone: ["#24301F", "#6E7A3A"], accent: "#E9D2B0" } },
-];
+]);
 
 export const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
@@ -189,6 +193,7 @@ export const special: SpecialPromo = {
   line: "This weekend only: whole steamed sea bass, ginger and scallion, with a jasmine pearl pot.",
   badge: "Weekend only",
   itemIds: ["crystal-prawn-har-gow", "kung-pao-prawns"],
+  imageUrl: photo("special", "weekend-special"),
   art: { bowl: "white", base: "#E9D2B0", base2: "#B89A6A", piece: "slice", pieceColor: "#F4E6D0", pieceColor2: "#C9A27A", garnish: ["scallion", "chili", "oil"], count: 5 },
 };
 

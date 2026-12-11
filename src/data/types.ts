@@ -95,6 +95,7 @@ export type PartyBox = {
   serves: number;
   description: string;
   pricePaise: number;
+  imageUrl: string | null;
   art: PhotoArtSpec;
 };
 
@@ -130,5 +131,6 @@ export type SpecialPromo = {
   line: string;
   badge: string;
   itemIds: string[];
+  imageUrl: string | null;
   art: DishArtSpec;
 };

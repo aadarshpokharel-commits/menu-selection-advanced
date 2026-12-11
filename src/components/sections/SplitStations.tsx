@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { PhotoArt } from "@/components/art/PhotoArt";
+import { photo } from "@/data/photos";
 import { ButtonLink } from "@/components/ui/Button";
 import { OutlineMarquee } from "@/components/ui/OutlineMarquee";
 import { ChevronIcon } from "@/components/ui/Icons";
@@ -36,14 +37,14 @@ export function SplitStations({ marquee }: { marquee: string[] }) {
       >
         {/* steam (right, underneath) */}
         <div className="absolute inset-0">
-          <PhotoArt spec={{ motif: "steamer", tone: ["#2A1A10", "#8A6A4A"], accent: "#E9D2B0" }} seed="steam" className="absolute inset-0" label="Steam station: bamboo steamers" />
+          <PhotoArt spec={{ motif: "steamer", tone: ["#2A1A10", "#8A6A4A"], accent: "#E9D2B0" }} seed="steam" src={photo("scenes", "steam")} sizes="100vw" className="absolute inset-0" label="Steam station: bamboo steamers" />
           <span aria-hidden className="display text-outline absolute right-[4%] bottom-[8%] text-[clamp(5rem,18vw,16rem)] text-paper italic">
             Steam
           </span>
         </div>
         {/* fire (left, clipped) */}
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <PhotoArt spec={{ motif: "flames", tone: ["#120404", "#7A1E10"], accent: "#FF7A1A" }} seed="fire" className="absolute inset-0" label="Fire station: wok flames" />
+          <PhotoArt spec={{ motif: "flames", tone: ["#120404", "#7A1E10"], accent: "#FF7A1A" }} seed="fire" src={photo("scenes", "fire")} sizes="100vw" className="absolute inset-0" label="Fire station: wok flames" />
           <span aria-hidden className="display text-outline absolute bottom-[8%] left-[4%] text-[clamp(5rem,18vw,16rem)] text-mustard italic">
             Fire
           </span>

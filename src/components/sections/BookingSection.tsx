@@ -7,6 +7,7 @@ import { useSiteData } from "@/components/providers/SiteData";
 import { cart, useCart } from "@/lib/cart";
 import { formatINR } from "@/lib/money";
 import { PhotoArt } from "@/components/art/PhotoArt";
+import { photo } from "@/data/photos";
 import { Button } from "@/components/ui/Button";
 import { DateStrip, FieldError, GuestStepper, TimeSlots, fieldLabel as label, useAvailability, useBookableDays } from "@/components/booking/pickers";
 import { BookingConfirmation, type Confirmed } from "@/components/booking/BookingConfirmation";
@@ -130,7 +131,7 @@ export function BookingSection() {
 
   return (
     <section id="book" aria-labelledby="book-title" className="relative isolate overflow-hidden bg-maroon-ink py-16 text-paper lg:py-24">
-      <PhotoArt spec={{ motif: "bar", tone: ["#120404", "#4A0A22"], accent: "#F4B41A" }} seed="book-bg" className="absolute inset-0 -z-10 opacity-70" label="The bar at night" />
+      <PhotoArt spec={{ motif: "bar", tone: ["#120404", "#4A0A22"], accent: "#F4B41A" }} seed="book-bg" src={photo("scenes", "bar")} sizes="100vw" className="absolute inset-0 -z-10 opacity-70" label="The bar at night" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-maroon-ink/60 via-transparent to-maroon-ink lg:bg-gradient-to-r lg:from-maroon-ink/30 lg:to-maroon-ink/90" />
 
       <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1fr)] gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-center lg:px-12">

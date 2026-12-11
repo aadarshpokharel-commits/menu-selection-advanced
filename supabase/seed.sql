@@ -56,10 +56,10 @@ insert into public.drinks (slug, number_label, name, description, kind, price_pa
   ('iron-goddess-oolong', 'T2', 'Iron Goddess Oolong (pot)', 'Roasted Tieguanyin, orchid finish', 'tea'::public.drink_kind, 34500, null, true, '{"motif":"teapot","tone":["#2A140A","#7A4A1E"],"accent":"#E9D2B0"}'::jsonb, 8),
   ('salted-lime-soda', 'Z1', 'Salted Lime Soda', 'Fresh lime, sea salt, soda (zero proof)', 'zero'::public.drink_kind, 19500, null, true, '{"motif":"highball","tone":["#1F2A14","#5E8A2A"],"accent":"#D8F0A0"}'::jsonb, 9);
 
-insert into public.party_boxes (slug, name, serves, description, price_paise, art, sort_order) values
-  ('dim-sum-party-box', 'Dim Sum Party Box', 4, '24 pieces across siu mai, har gow, potstickers and bao', 245000, '{"motif":"steamer","tone":["#3B0D0F","#8A3A1E"],"accent":"#E9D2B0"}'::jsonb, 1),
-  ('wok-box', 'Wok Box', 2, 'Kung pao prawns, black pepper chicken, garlic broccoli, fried rice', 165000, '{"motif":"flames","tone":["#1F0607","#7A1E10"],"accent":"#FF7A1A"}'::jsonb, 2),
-  ('roast-platter', 'Roast Platter', 6, 'Half duck, crispy pork belly, char siu, pancakes and sauces', 395000, '{"motif":"duck","tone":["#2B0A0B","#9A3A16"],"accent":"#D9822B"}'::jsonb, 3);
+insert into public.party_boxes (slug, name, serves, description, price_paise, image_url, art, sort_order) values
+  ('dim-sum-party-box', 'Dim Sum Party Box', 4, '24 pieces across siu mai, har gow, potstickers and bao', 245000, null, '{"motif":"steamer","tone":["#3B0D0F","#8A3A1E"],"accent":"#E9D2B0"}'::jsonb, 1),
+  ('wok-box', 'Wok Box', 2, 'Kung pao prawns, black pepper chicken, garlic broccoli, fried rice', 165000, null, '{"motif":"flames","tone":["#1F0607","#7A1E10"],"accent":"#FF7A1A"}'::jsonb, 2),
+  ('roast-platter', 'Roast Platter', 6, 'Half duck, crispy pork belly, char siu, pancakes and sauces', 395000, null, '{"motif":"duck","tone":["#2B0A0B","#9A3A16"],"accent":"#D9822B"}'::jsonb, 3);
 
 insert into public.gallery_items (slug, title, caption, group_label, image_url, art, sort_order) values
   ('g1', 'Wok hei', 'Flames up to the hood, rice in the air.', 'Food & Drinks', null, '{"motif":"flames","tone":["#1F0607","#7A1E10"],"accent":"#FF7A1A"}'::jsonb, 1),
@@ -79,12 +79,12 @@ insert into public.events (slug, title, weekday, time_label, blurb, cta, image_u
   ('e5', 'Book the Bar', 6, 'Private hire', 'Take over the bar for up to 40 guests.', 'Book', null, '{"motif":"bar","tone":["#1F0607","#5A0E2A"],"accent":"#F4B41A"}'::jsonb, true, 5),
   ('e6', 'Slow Sundays', 0, '12:00 – 16:00', 'Long brunch, tea pairings, nowhere to be.', 'RSVP', null, '{"motif":"teapot","tone":["#24301F","#6E7A3A"],"accent":"#E9D2B0"}'::jsonb, true, 6);
 
-insert into public.promos (kind, text, eyebrow, title, badge, art, item_slugs, starts_at, ends_at, is_active, sort_order) values
-  ('ticker'::public.promo_kind, 'New brunch, Saturday and Sunday', null, null, null, null, array[]::text[], null, null, true, 1),
-  ('ticker'::public.promo_kind, 'Covered tables open tonight', null, null, null, null, array[]::text[], null, null, true, 2),
-  ('ticker'::public.promo_kind, 'Private beach cabanas for celebrations', null, null, null, null, array[]::text[], null, null, true, 3),
-  ('ticker'::public.promo_kind, 'Tea pairings menu now pouring', null, null, null, null, array[]::text[], null, null, true, 4),
-  ('ticker'::public.promo_kind, 'Live wok station evenings', null, null, null, null, array[]::text[], null, null, true, 5),
-  ('special'::public.promo_kind, 'This weekend only: whole steamed sea bass, ginger and scallion, with a jasmine pearl pot.', 'Today''s', 'Special food menu', 'Weekend only', '{"bowl":"white","base":"#E9D2B0","base2":"#B89A6A","piece":"slice","pieceColor":"#F4E6D0","pieceColor2":"#C9A27A","garnish":["scallion","chili","oil"],"count":5}'::jsonb, array['crystal-prawn-har-gow', 'kung-pao-prawns']::text[], null, null, true, 1);
+insert into public.promos (kind, text, eyebrow, title, badge, image_url, art, item_slugs, starts_at, ends_at, is_active, sort_order) values
+  ('ticker'::public.promo_kind, 'New brunch, Saturday and Sunday', null, null, null, null, null, array[]::text[], null, null, true, 1),
+  ('ticker'::public.promo_kind, 'Covered tables open tonight', null, null, null, null, null, array[]::text[], null, null, true, 2),
+  ('ticker'::public.promo_kind, 'Private beach cabanas for celebrations', null, null, null, null, null, array[]::text[], null, null, true, 3),
+  ('ticker'::public.promo_kind, 'Tea pairings menu now pouring', null, null, null, null, null, array[]::text[], null, null, true, 4),
+  ('ticker'::public.promo_kind, 'Live wok station evenings', null, null, null, null, null, array[]::text[], null, null, true, 5),
+  ('special'::public.promo_kind, 'This weekend only: whole steamed sea bass, ginger and scallion, with a jasmine pearl pot.', 'Today''s', 'Special food menu', 'Weekend only', null, '{"bowl":"white","base":"#E9D2B0","base2":"#B89A6A","piece":"slice","pieceColor":"#F4E6D0","pieceColor2":"#C9A27A","garnish":["scallion","chili","oil"],"count":5}'::jsonb, array['crystal-prawn-har-gow', 'kung-pao-prawns']::text[], null, null, true, 1);
 
 commit;

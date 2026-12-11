@@ -1,4 +1,5 @@
 import type { Category, IngredientTag, MenuItem } from "./types";
+import { photo, withPhotos } from "./photos";
 
 /* ----- reusable ingredient chips (label + swatch colour for the tiny "photo") ----- */
 const ing = {
@@ -21,7 +22,7 @@ const ing = {
   lemon: { label: "Lemon", color: "#F2D04B" },
 } satisfies Record<string, IngredientTag>;
 
-export const categories: Category[] = [
+export const categories: Category[] = ([
   {
     id: "cat-dimsum",
     name: "Dim Sum",
@@ -90,11 +91,11 @@ export const categories: Category[] = [
       dish: { bowl: "white", base: "#FFF8EC", base2: "#F1E2C4", piece: "pudding", pieceColor: "#FFFDF7", garnish: ["mango"], count: 1 },
     },
   },
-];
+] satisfies Category[]).map((c): Category => ({ ...c, bookPageImage: c.bookPageImage ?? photo("scenes", `book-${c.id}`) }));
 
 const W = "#FFF4E0";
 
-export const menuItems: MenuItem[] = [
+export const menuItems: MenuItem[] = withPhotos("menu", [
   /* ---------------- Dim Sum ---------------- */
   {
     id: "red-oil-wontons",
@@ -562,7 +563,7 @@ export const menuItems: MenuItem[] = [
     sortOrder: 4,
     art: { bowl: "white", base: "#F5EFE6", base2: "#E2D7C6", piece: "ball", pieceColor: "#3A3330", pieceColor2: "#6B615C", garnish: ["sesame"], count: 3 },
   },
-];
+]);
 
 /* ----- query helpers (Phase 3 swaps these for Supabase queries) ----- */
 

@@ -1,4 +1,5 @@
 import { PhotoArt } from "@/components/art/PhotoArt";
+import { photo } from "@/data/photos";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -10,6 +11,8 @@ export function KitchenBanner() {
         <PhotoArt
           spec={{ motif: "flames", tone: ["#120404", "#5A1408"], accent: "#FF7A1A" }}
           seed="kitchen"
+          src={photo("scenes", "kitchen")}
+          sizes="100vw"
           className="absolute inset-0 -z-10 opacity-90 [&>svg:first-child]:translate-x-[22%] max-md:[&>svg:first-child]:translate-x-0 max-md:[&>svg:first-child]:translate-y-[18%]"
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-maroon-ink via-maroon-ink/70 to-transparent max-md:bg-gradient-to-b" />

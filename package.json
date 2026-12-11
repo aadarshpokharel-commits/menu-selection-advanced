@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "db:seed:generate": "tsx scripts/generate-seed.ts",
     "db:verify": "tsx scripts/verify-db.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "photos:sync": "tsx scripts/sync-photos.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

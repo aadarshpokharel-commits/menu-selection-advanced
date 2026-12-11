@@ -41,7 +41,7 @@ export function SpecialPromo({ promo }: { promo: Special }) {
           </div>
           <div className="relative grid min-h-[320px] place-items-center p-6">
             <div aria-hidden className="plate-rings absolute -right-24 -bottom-24 h-[130%] w-[130%] rounded-full opacity-90 md:-right-40" />
-            <DishArt spec={promo.art} seed={promo.id} title="Steamed sea bass with ginger and scallion" className="relative w-[78%] max-w-[420px] drop-shadow-[0_30px_30px_rgba(0,0,0,0.4)]" />
+            <DishArt spec={promo.art} seed={promo.id} src={promo.imageUrl} title="Steamed sea bass with ginger and scallion" className="relative w-[78%] max-w-[420px] drop-shadow-[0_30px_30px_rgba(0,0,0,0.4)]" />
             <div className="absolute top-4 right-4 sm:top-8 sm:right-8">
               <Sticker text={promo.badge} />
             </div>

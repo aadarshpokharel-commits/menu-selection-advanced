@@ -145,7 +145,7 @@ export async function getDrinks(): Promise<Drink[]> {
 
 /* ----------------------------------------------------------- party boxes */
 
-type BoxRow = { slug: string; name: string; serves: number; description: string; price_paise: number; art: PhotoArtSpec | null; is_available: boolean };
+type BoxRow = { slug: string; name: string; serves: number; description: string; price_paise: number; image_url: string | null; art: PhotoArtSpec | null; is_available: boolean };
 
 export async function getPartyBoxes(): Promise<PartyBox[]> {
   "use cache";
@@ -156,11 +156,11 @@ export async function getPartyBoxes(): Promise<PartyBox[]> {
   if (!db) return seed.partyBoxes();
   const { data, error } = await db
     .from("party_boxes")
-    .select("slug, name, serves, description, price_paise, art, is_available")
+    .select("slug, name, serves, description, price_paise, image_url, art, is_available")
     .eq("is_available", true)
     .order("sort_order");
   if (error) throw new DataError("party boxes", error);
-  return (data as BoxRow[]).map((b) => ({ id: b.slug, name: b.name, serves: b.serves, description: b.description, pricePaise: b.price_paise, art: b.art ?? FALLBACK_ART }));
+  return (data as BoxRow[]).map((b) => ({ id: b.slug, name: b.name, serves: b.serves, description: b.description, pricePaise: b.price_paise, imageUrl: b.image_url, art: b.art ?? FALLBACK_ART }));
 }
 
 /* --------------------------------------------------------------- gallery */
@@ -211,7 +211,7 @@ export async function getEvents(): Promise<BarEvent[]> {
 
 /* ---------------------------------------------------------------- promos */
 
-type PromoRow = { id: string; kind: "ticker" | "special"; text: string; eyebrow: string | null; title: string | null; badge: string | null; art: DishArtSpec | null; item_slugs: string[]; starts_at: string | null; ends_at: string | null; is_active: boolean };
+type PromoRow = { id: string; kind: "ticker" | "special"; text: string; eyebrow: string | null; title: string | null; badge: string | null; image_url: string | null; art: DishArtSpec | null; item_slugs: string[]; starts_at: string | null; ends_at: string | null; is_active: boolean };
 
 async function getPromos(): Promise<PromoRow[] | null> {
   "use cache";
@@ -222,7 +222,7 @@ async function getPromos(): Promise<PromoRow[] | null> {
   if (!db) return null;
   const { data, error } = await db
     .from("promos")
-    .select("id, kind, text, eyebrow, title, badge, art, item_slugs, starts_at, ends_at, is_active")
+    .select("id, kind, text, eyebrow, title, badge, image_url, art, item_slugs, starts_at, ends_at, is_active")
     .eq("is_active", true)
     .order("sort_order");
   if (error) throw new DataError("promos", error);
@@ -254,6 +254,7 @@ export async function getSpecial(): Promise<SpecialPromo | null> {
           line: p.text,
           badge: p.badge ?? "This weekend only",
           itemIds: p.item_slugs,
+          imageUrl: p.image_url,
           art: p.art ?? FALLBACK_DISH,
         }))
     : [seed.special()];

@@ -1,4 +1,6 @@
 import { useId, type ReactNode } from "react";
+import Image from "next/image";
+import { clsx } from "clsx";
 import type { DishArtSpec } from "@/data/types";
 
 /**
@@ -139,6 +141,9 @@ export function DishArt({
   className,
   title,
   bowl = true,
+  src,
+  sizes = "(min-width: 1024px) 30vw, 60vw",
+  priority,
 }: {
   spec: DishArtSpec;
   seed?: string;
@@ -146,7 +151,13 @@ export function DishArt({
   title?: string;
   /** false renders food only (for plates on the table builder) */
   bowl?: boolean;
+  /** Top-down photo with a transparent background; replaces the drawing when set. */
+  src?: string | null;
+  /** next/image sizes hint, e.g. "(min-width: 1024px) 40vw, 80vw" */
+  sizes?: string;
+  priority?: boolean;
 }) {
+  if (src) return <DishPhoto src={src} className={className} title={title} sizes={sizes} priority={priority} />;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const r = rng(hash(seed));
   const b = BOWLS[spec.bowl];
@@ -262,4 +273,12 @@ function fan(n: number) {
     const t = (i - (n - 1) / 2) * 0.22;
     return { x: q(100 + Math.sin(t) * 18), y: q(70 + i * (60 / n) + Math.cos(t) * 4), a: q(-12 + t * 30) };
   });
+}
+
+function DishPhoto({ src, className, title, sizes, priority }: { src: string; className?: string; title?: string; sizes: string; priority?: boolean }) {
+  return (
+    <div className={clsx("relative aspect-square", className)} role={title ? "img" : undefined} aria-label={title}>
+      <Image src={src} alt="" fill sizes={sizes} priority={priority} className="object-contain" draggable={false} />
+    </div>
+  );
 }

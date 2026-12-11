@@ -69,7 +69,7 @@ export function CocktailBar({ drinks, nights }: { drinks: Drink[]; nights: strin
               )}
             >
               <div className="relative h-[300px] lg:h-[clamp(240px,38svh,340px)]">
-                <PhotoArt spec={d.art} seed={d.id} className="absolute inset-0" label={`${d.name} illustration`} />
+                <PhotoArt spec={d.art} seed={d.id} src={d.imageUrl} sizes="(min-width: 1024px) 24vw, 70vw" className="absolute inset-0" label={`${d.name} illustration`} />
                 <span aria-hidden className="display text-outline absolute top-3 left-4 text-8xl text-mustard">
                   {d.number}
                 </span>

@@ -11,6 +11,7 @@ import { EventsCarousel } from "@/components/sections/EventsCarousel";
 import { SplitStations } from "@/components/sections/SplitStations";
 import { cocktailNights, stationMarquee } from "@/data/content";
 import type { Category, Drink, MenuItem } from "@/data/types";
+import { photo } from "@/data/photos";
 import { getDrinks, getEvents, getGallery, getHeroDishes, getMenu, getPartyBoxes, getSpecial } from "@/lib/data/queries";
 
 function buildSpreads(categories: Category[], items: MenuItem[], drinks: Drink[]): BookSpread[] {
@@ -21,6 +22,7 @@ function buildSpreads(categories: Category[], items: MenuItem[], drinks: Drink[]
     stamp: "欢迎",
     line: "Pull up a stool. The wok is already hot.",
     art: { motif: "lantern", tone: ["#2A0607", "#7E0C2D"], accent: "#F4B41A" },
+    image: photo("scenes", "book-welcome"),
     rows: [],
     welcome: true,
   };
@@ -31,6 +33,7 @@ function buildSpreads(categories: Category[], items: MenuItem[], drinks: Drink[]
     stamp: c.stamp,
     line: c.bookLine,
     art: c.bookArt,
+    image: c.bookPageImage,
     rows: items.filter((m) => m.categoryId === c.id).map((m) => ({
       id: m.id,
       kind: "dish",

@@ -1,4 +1,5 @@
 import { useId, type ReactNode } from "react";
+import Image from "next/image";
 import { clsx } from "clsx";
 import type { PhotoArtSpec } from "@/data/types";
 import { DishArt } from "./DishArt";
@@ -12,11 +13,18 @@ export function PhotoArt({
   className,
   label,
   seed = "photo",
+  src,
+  sizes = "(min-width: 1024px) 33vw, 90vw",
+  priority,
 }: {
   spec: PhotoArtSpec;
   className?: string;
   label?: string;
   seed?: string;
+  /** Real photo; replaces the illustration when set (the gradient stays behind it while loading). */
+  src?: string | null;
+  sizes?: string;
+  priority?: boolean;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (n: string) => `${n}-${uid}`;
@@ -30,7 +38,9 @@ export function PhotoArt({
       role={label ? "img" : undefined}
       aria-label={label}
     >
-      {spec.motif === "dish" && spec.dish ? (
+      {src ? (
+        <Image src={src} alt="" fill sizes={sizes} priority={priority} className="object-cover" draggable={false} />
+      ) : spec.motif === "dish" && spec.dish ? (
         <div className="absolute inset-0 grid place-items-center">
           <DishArt spec={spec.dish} seed={seed} className="w-[78%] max-w-[420px] drop-shadow-2xl" />
         </div>

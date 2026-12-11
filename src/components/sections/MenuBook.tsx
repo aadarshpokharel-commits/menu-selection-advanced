@@ -19,6 +19,7 @@ export type BookSpread = {
   stamp: string;
   line: string;
   art: PhotoArtSpec;
+  image?: string | null;
   rows: BookRow[];
   welcome?: boolean;
 };
@@ -41,7 +42,7 @@ function Stamp({ text }: { text: string }) {
 function PhotoPage({ s, compact }: { s: BookSpread; compact?: boolean }) {
   return (
     <div className="relative h-full w-full overflow-hidden">
-      <PhotoArt spec={s.art} seed={`book-${s.id}`} className="absolute inset-0" />
+      <PhotoArt spec={s.art} seed={`book-${s.id}`} src={s.image} sizes="(min-width: 1024px) 35vw, 90vw" className="absolute inset-0" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
       <div className="absolute top-5 right-5">
         <Stamp text={s.stamp} />

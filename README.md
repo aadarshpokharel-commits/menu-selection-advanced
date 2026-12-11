@@ -72,6 +72,21 @@ Rename the restaurant by editing `brand.name` in `src/config/site.ts`.
 - **Staff order board:** `/admin/orders` has New → Preparing → Ready → Completed columns, refreshes every 5 seconds, and can chime on new orders (press "Turn sound on" once; browsers need a click before playing sound). Today's pre-orders appear at their booking time, and later ones under "Upcoming".
 - **Board access until Phase 6:** it is open only in local development without Supabase. With Supabase configured, or in a production build, it shows "Staff only" until staff sign-in lands with the admin panel.
 
+## Photos
+
+Every dish, drink and card shows an original drawing until it has a photo. To add bundled photos, put a file named after the item's id in `public/images/<section>/`, then run `npm run photos:sync`.
+
+| Section | File name | Used for |
+| --- | --- | --- |
+| `menu` | `<dish-id>.webp`, e.g. `red-oil-wontons.webp` | Hero bowl, table plates, craving chips, dessert strip. Square, shot from straight above, **transparent background** |
+| `drinks` | `<drink-id>.webp` (portrait card) and `<drink-id>-top.webp` (top-down glass for the table) | Cocktail cards, table |
+| `boxes` | `<box-id>.webp`, optional `<box-id>-top.webp` | Party box cards, table |
+| `gallery`, `events` | `<id>.webp` (`g1`…`g8`, `e1`…`e6`) | Gallery strips and cards, event cards. Portrait |
+| `special` | `weekend-special.webp` | Today's special card. Transparent background |
+| `scenes` | `kitchen`, `bar`, `fire`, `steam`, `book-welcome`, `book-<category-id>` | Banners, booking background, split screen, menu book pages |
+
+A photo uploaded to Supabase (`image_url`, and soon the admin panel) wins over the bundled file. AI-generated stand-ins should be replaced with real photos of your own dishes before launch.
+
 ## Phase status
 
 - [x] Phase 1: foundation and design system
